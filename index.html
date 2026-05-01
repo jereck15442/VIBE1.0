@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- AUTH -->
+    <div id="auth-screen">
+      <div class="auth-scene">
+        <div class="auth-left">
+          <div class="glow1"></div>
+          <div class="glow2"></div>
+          <div class="scanlines"></div>
+          <div class="corner corner-tl"></div>
+          <div class="corner corner-tr"></div>
+          <div class="corner corner-bl"></div>
+          <div class="corner corner-br"></div>
+          <div>
+            <div class="auth-logo-3d">VIBE</div>
+            <div class="auth-left-tag">// social.platform · v1.0</div>
+          </div>
+          <div class="auth-left-body">
+            <h2>Broadcast your signal.</h2>
+            <p>
+              Real-time social for the next generation. Post your thoughts,
+              connect with others, vibe in the open.
+            </p>
+          </div>
+        </div>
+        <div class="auth-right">
+          <div class="auth-form-wrap">
+            <div class="auth-form-title">Access Terminal</div>
+            <div id="auth-error" class="err-msg" style="display: none"></div>
+            <div class="tab-row">
+              <button class="tab-btn active" onclick="switchTab('login')">
+                Login
+              </button>
+              <button class="tab-btn" onclick="switchTab('register')">
+                Register
+              </button>
+            </div>
+            <div id="form-login">
+              <div class="field">
+                <label>Username</label
+                ><input
+                  type="text"
+                  id="login-username"
+                  placeholder="e.g. jereck (no email)"
+                  autocomplete="username"
+                />
+              </div>
+              <div class="field">
+                <label>Password</label
+                ><input
+                  type="password"
+                  id="login-password"
+                  placeholder="••••••••"
+                  autocomplete="current-password"
+                />
+              </div>
+              <button class="btn btn-primary" onclick="doLogin()">
+                Log in →
+              </button>
+            </div>
+            <div id="form-register" style="display: none">
+              <div class="field">
+                <label>Display Name</label
+                ><input type="text" id="reg-name" placeholder="Your name" />
+              </div>
+              <div class="field">
+                <label>Username</label
+                ><input
+                  type="text"
+                  id="reg-username"
+                  placeholder="e.g. jereck"
+                  autocomplete="username"
+                />
+              </div>
+              <div class="field">
+                <label>Password</label
+                ><input
+                  type="password"
+                  id="reg-password"
+                  placeholder="••••••••"
+                  autocomplete="new-password"
+                />
+              </div>
+              <button class="btn btn-primary" onclick="doRegister()">
+                Create Account →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- APP -->
+    <div id="app-screen">
+      <div class="layout">
+        <nav class="sidebar">
+          <div class="sidebar-logo">VIBE</div>
+          <button
+            class="nav-item active"
+            onclick="showPanel('feed')"
+            id="nav-feed"
+          >
+            <span class="nav-icon">⚡</span><span>Feed</span>
+          </button>
+          <button
+            class="nav-item"
+            onclick="showPanel('messages')"
+            id="nav-messages"
+          >
+            <span class="nav-icon">✉</span><span>Messages</span>
+          </button>
+          <button class="nav-item" onclick="showPanel('users')" id="nav-users">
+            <span class="nav-icon">⊕</span><span>People</span>
+          </button>
+          <button
+            class="nav-item"
+            onclick="showPanel('profile')"
+            id="nav-profile"
+          >
+            <span class="nav-icon">◎</span><span>Profile</span>
+          </button>
+          <div class="sidebar-spacer"></div>
+          <div class="sidebar-footer">
+            <div class="user-chip">
+              <div
+                class="avatar"
+                id="sidebar-avatar"
+                style="background: linear-gradient(135deg, #7b5cff, #4a3acc)"
+              ></div>
+              <div class="user-chip-info">
+                <div class="user-chip-name" id="sidebar-name">—</div>
+                <div class="user-chip-handle" id="sidebar-handle">—</div>
+              </div>
+            </div>
+            <button
+              class="nav-item"
+              onclick="doLogout()"
+              style="color: var(--text3); margin-top: 2px"
+            >
+              <span class="nav-icon" style="font-size: 12px">→</span
+              ><span>Logout</span>
+            </button>
+          </div>
+        </nav>
+
+        <main class="main">
+          <!-- FEED -->
+          <div class="panel active" id="panel-feed">
+            <div class="main-header">
+              <div class="main-title">Feed</div>
+              <div class="holo-badge">Live</div>
+            </div>
+            <div class="compose-box">
+              <div class="compose-inner">
+                <div
+                  class="avatar"
+                  id="compose-avatar"
+                  style="
+                    background: linear-gradient(135deg, #7b5cff, #4a3acc);
+                    width: 36px;
+                    height: 36px;
+                    font-size: 11px;
+                    margin-top: 2px;
+                  "
+                ></div>
+                <div class="compose-area">
+                  <textarea
+                    id="post-content"
+                    placeholder="Create Post…"
+                    rows="3"
+                    oninput="updateCharCount(this)"
+                  ></textarea>
+                  <div class="compose-footer">
+                    <span class="char-count" id="char-count">0 / 280</span>
+                    <button
+                      class="btn btn-primary btn-sm"
+                      style="width: auto"
+                      onclick="doPost()"
+                    >
+                      Post →
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div id="posts-list"><div class="loader">Syncing feed</div></div>
+          </div>
+
+          <!-- MESSAGES -->
+          <div class="panel" id="panel-messages">
+            <div class="main-header">
+              <div class="main-title">Messages</div>
+              <button class="btn btn-ghost btn-sm" onclick="openNewMessage()">
+                + New
+              </button>
+            </div>
+            <div class="messages-layout">
+              <div class="conversations-pane">
+                <div class="conversations-label">Channels</div>
+                <div id="conversations-list">
+                  <div class="loader">Loading</div>
+                </div>
+              </div>
+              <div id="msg-view">
+                <div class="no-convo">
+                  <div class="icon">✉</div>
+                  <p>Select a channel<br />or open a new one</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- USERS -->
+          <div class="panel" id="panel-users">
+            <div class="main-header"><div class="main-title">People</div></div>
+            <div id="users-list"><div class="loader">Loading nodes</div></div>
+          </div>
+
+          <!-- PROFILE -->
+          <div class="panel" id="panel-profile">
+            <div class="main-header"><div class="main-title">Profile</div></div>
+            <div id="profile-content">
+              <div class="loader">Loading data</div>
+            </div>
+          </div>
+        </main>
+
+        <aside class="right-panel">
+          <div class="widget-header">Active nodes</div>
+          <div id="quick-users-list"></div>
+        </aside>
+      </div>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <div id="new-msg-modal" class="modal-bg">
+      <div class="modal-card">
+        <div class="modal-title">New Transmission</div>
+        <div
+          style="
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 9px;
+            color: var(--text3);
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            margin-bottom: 10px;
+          "
+        >
+          Select target
+        </div>
+        <div id="modal-user-list" class="select-user-list"></div>
+        <textarea
+          id="modal-msg-text"
+          class="modal-textarea"
+          placeholder="Enter message payload…"
+        ></textarea>
+        <div class="modal-footer">
+          <button
+            class="btn btn-ghost"
+            style="flex: 1"
+            onclick="closeNewMessage()"
+          >
+            Abort
+          </button>
+          <button
+            class="btn btn-primary"
+            style="flex: 1"
+            onclick="sendNewMessage()"
+          >
+            Transmit →
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script type="text/javascript" src="script.js"></script>
+  </body>
+</html>
